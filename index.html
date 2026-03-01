@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>for Tanisha · a special message</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* modern cute fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Patrick+Hand&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #fad6e8;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* background with cute pics & emojis */
+        .bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-content: space-around;
+            padding: 1rem;
+        }
+
+        .bg-item {
+            font-size: 5rem;
+            margin: 1rem;
+            filter: drop-shadow(0 10px 10px rgba(255, 100, 150, 0.2));
+            animation: bgFloat 14s infinite alternate ease-in-out;
+            display: inline-block;
+        }
+
+        .bg-item:nth-child(odd) { animation-duration: 16s; }
+        .bg-item:nth-child(even) { animation-duration: 12s; }
+
+        @keyframes bgFloat {
+            0% { transform: translateY(0px) rotate(-6deg); }
+            100% { transform: translateY(-45px) rotate(10deg); }
+        }
+
+        /* overlay click page */
+        .click-page {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 210, 235, 0.85);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            transition: opacity 0.7s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.7s;
+        }
+
+        .click-page.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .heart-button {
+            background: white;
+            border: 5px solid #ffa5c3;
+            padding: 2rem 4.5rem;
+            border-radius: 100px;
+            font-size: 2.8rem;
+            font-weight: 700;
+            font-family: 'Patrick Hand', 'Quicksand', cursive;
+            color: #c13b68;
+            box-shadow: 0 30px 40px #ffb7cf, 0 15px 25px #ffc0d5;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            letter-spacing: 2px;
+            animation: heartbeat 2.4s infinite;
+        }
+
+        .heart-button:hover {
+            transform: scale(1.1) rotate(0.5deg);
+            background: #fff3f9;
+            box-shadow: 0 35px 50px #f56b9c;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.08); }
+            35% { transform: scale(1.04); }
+            45% { transform: scale(1.08); }
+            55% { transform: scale(1); }
+        }
+
+        /* main proposal card (initially hidden) */
+        .proposal-wrapper {
+            max-width: 950px;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(40px) scale(0.96);
+            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 150;
+            position: relative;
+        }
+
+        .proposal-wrapper.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .proposal-card {
+            background: rgba(255, 240, 250, 0.85);
+            backdrop-filter: blur(14px);
+            border-radius: 90px 90px 80px 80px;
+            padding: 2.8rem 2.8rem;
+            width: 100%;
+            box-shadow: 0 60px 80px rgba(250, 120, 170, 0.4), 0 25px 45px #ffb7d1, inset 0 0 0 3px #ffffff;
+            border: 3px solid #ffb7cf;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            font-family: 'Patrick Hand', 'Quicksand', cursive;
+            color: #b3375b;
+            text-shadow: 4px 4px 0 #ffcfe2;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .name-fix {
+            text-transform: uppercase;
+            background: rgba(255, 200, 225, 0.5);
+            padding: 0 15px;
+            border-radius: 60px;
+        }
+
+        .main-message {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 500;
+            color: #2f1b24;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2.2rem 2.2rem;
+            border-radius: 60px;
+            margin: 1.5rem 0 2rem;
+            box-shadow: inset 0 5px 15px #ffd9ec, 0 20px 28px #feadcc;
+            border: 4px dashed #ff7ca9;
+            text-align: left;
+            max-height: 60vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #ff97bb #ffe2f0;
+        }
+
+        .main-message::-webkit-scrollbar {
+            width: 8px;
+        }
+        .main-message::-webkit-scrollbar-track {
+            background: #ffe2f0;
+            border-radius: 20px;
+        }
+        .main-message::-webkit-scrollbar-thumb {
+            background: #ff97bb;
+            border-radius: 20px;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin: 2rem 0 1.2rem;
+        }
+
+        .btn {
+            border: none;
+            background: white;
+            padding: 1.5rem 4rem;
+            border-radius: 70px;
+            font-size: 2.4rem;
+            font-weight: 700;
+            font-family: 'Patrick Hand', 'Quicksand', cursive;
+            min-width: 210px;
+            box-shadow: 0 18px 0 #bd5279, 0 18px 35px #f582b0;
+            cursor: pointer;
+            transition: 0.12s linear, transform 0.2s ease;
+            color: white;
+            text-shadow: 0 3px 0 #812b4b;
+            letter-spacing: 2px;
+            border: 4px solid #ffe2f0;
+        }
+
+        .btn-yes {
+            background: #ff77aa;
+            box-shadow: 0 18px 0 #b33562, 0 20px 40px #ff79b0;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 0 #b33562, 0 25px 45px #ff9ec5;
+        }
+
+        .btn-no {
+            background: #c987a8;
+            box-shadow: 0 18px 0 #71445a, 0 15px 30px #cf86af;
+        }
+
+        .btn-no:hover {
+            background: #da98bb;
+            box-shadow: 0 22px 0 #8e4a68;
+        }
+
+        .no-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2.2rem;
+            min-height: 100px;
+            align-items: center;
+        }
+
+        .cute-small-btn {
+            background: #ffe7f2;
+            border: 5px solid #fd9ec2;
+            padding: 1.1rem 2.6rem;
+            border-radius: 60px;
+            font-size: 1.7rem;
+            font-weight: 700;
+            font-family: 'Patrick Hand', 'Quicksand', cursive;
+            color: #aa2756;
+            box-shadow: 0 10px 0 #aa5677, 0 8px 20px #f593bf;
+            cursor: pointer;
+            transition: all 0.2s;
+            transform: scale(1);
+            animation: pop 0.4s;
+            flex: 0 1 auto;
+        }
+
+        .cute-small-btn:hover {
+            background: #ffd3ea;
+            transform: scale(1.12) translateY(-5px);
+            box-shadow: 0 13px 0 #9b4969;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.5); opacity: 0.4; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .final-yes-message {
+            font-size: 4rem;
+            font-weight: bold;
+            font-family: 'Patrick Hand', cursive;
+            color: #ff2468;
+            background: rgba(255, 250, 250, 0.95);
+            padding: 2.2rem 3rem;
+            border-radius: 130px;
+            margin: 2rem 0;
+            text-shadow: 5px 5px 0 #ffc1d4;
+            border: 7px dotted #ff679a;
+            animation: zoom 0.6s;
+            backdrop-filter: blur(5px);
+            line-height: 1.4;
+        }
+
+        @keyframes zoom {
+            0% { transform: scale(0.2); opacity: 0; }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @media (max-width: 650px) {
+            .heart-button { font-size: 2.2rem; padding: 1.5rem 2.5rem; }
+            .btn { font-size: 2rem; padding: 1.2rem 2rem; min-width: 160px; }
+            .proposal-card { padding: 1.8rem 1.2rem; }
+            h1 { font-size: 2.2rem; }
+            .main-message { font-size: 1rem; padding: 1.5rem; }
+            .cute-small-btn { font-size: 1.4rem; padding: 0.9rem 1.8rem; }
+            .final-yes-message { font-size: 2.8rem; }
+        }
+
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2.2rem;
+            animation: sparkleFade 2s forwards;
+            z-index: 9999;
+        }
+
+        @keyframes sparkleFade {
+            0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+            100% { opacity: 0; transform: translateY(-70px) rotate(30deg) scale(2.2); }
+        }
+
+        .floating-tag {
+            position: fixed;
+            bottom: 20px;
+            right: 25px;
+            font-size: 2rem;
+            background: rgba(255, 235, 245, 0.9);
+            padding: 0.5rem 1.8rem;
+            border-radius: 50px;
+            font-family: 'Patrick Hand', cursive;
+            color: #b33b62;
+            border: 4px solid #ffadc6;
+            box-shadow: 0 8px 0 #c4658b;
+            z-index: 300;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cute background pics & emojis -->
+    <div class="bg-layer">
+        <span class="bg-item">🌸</span>
+        <span class="bg-item">🧸</span>
+        <span class="bg-item">🍰</span>
+        <span class="bg-item">🦊</span>
+        <span class="bg-item">🐇</span>
+        <span class="bg-item">🍦</span>
+        <span class="bg-item">🎀</span>
+        <span class="bg-item">💫</span>
+        <span class="bg-item">🐼</span>
+        <span class="bg-item">🩷</span>
+        <span class="bg-item">🍓</span>
+        <span class="bg-item">🌟</span>
+        <span class="bg-item">🐣</span>
+        <span class="bg-item">🎈</span>
+        <span class="bg-item">💖</span>
+        <span class="bg-item">🍭</span>
+        <span class="bg-item">🐶</span>
+        <span class="bg-item">💗</span>
+        <span class="bg-item">🌷</span>
+        <span class="bg-item">👑</span>
+    </div>
+
+    <!-- Initial Click Page -->
+    <div class="click-page" id="clickPage">
+        <button class="heart-button" id="cuteOpenBtn">
+            <span>💘</span> click here <span>🌼</span>
+        </button>
+    </div>
+
+    <!-- Main Proposal Card - with the exact message -->
+    <div class="proposal-wrapper" id="proposalWrapper">
+        <div class="proposal-card">
+            <h1>
+                <span>💌</span> 
+                <span class="name-fix">For Tanisha</span> 
+                <span>💌</span>
+            </h1>
+
+            <div id="mainContent">
+                <!-- main paragraph exactly as provided, with line breaks for readability -->
+                <div class="main-message" id="mainMessage">
+                    <p>I hope u are doing great Tanisha. I can't be more happier to have a bond with u like these. I was lucky yesterday, am lucky today, will be lucky tomorrow for these bond. Forever greatful to have u in my life.</p>
+                    <p>Yk i still remember the day i saw u first. U looked like a beautiful Lily (even words can't describe). To be very honest, im very nervous writing this & at the same time also feeling the happiest person rn.</p>
+                    <p>U wanna how what my wish was! I always dream of a girl exactly like u. A cool, beautiful, mature, precious, a person who understands me. Each & every good example of these world will fall short to define u. U are precious. A real life princess. A queen of mine. & yk how much i adore u.</p>
+                    <p style="font-weight:700; color:#b32e5a;">"I will be greatful if u give me a chance for lifetime."</p>
+                    <p>My favorite part of any day is the part where I get to talk to you. U have this way of making everything around u a little brighter. I was trying to think of something clever to say, but honestly? I just really like u and wanted u to know.</p>
+                    <p style="text-align:center; font-size:2rem; margin-top:10px;">🌸💗</p>
+                </div>
+
+                <!-- Yes / No main buttons -->
+                <div class="action-buttons" id="initialButtons">
+                    <button class="btn btn-yes" id="yesBtnMain">Yes 💖</button>
+                    <button class="btn btn-no" id="noBtnMain">No</button>
+                </div>
+            </div>
+
+            <!-- dynamic no-variants area (filled by js) -->
+            <div id="noOptionsArea" class="no-options"></div>
+
+            <!-- final yes message -->
+            <div id="finalYesMessage" class="final-yes-message hidden">
+                YEEES! 🌸💖 <br> I knew it, Tanisha! 💘👑
+            </div>
+        </div>
+    </div>
+
+    <!-- floating tag with name -->
+    <div class="floating-tag">
+        <span>✨ For Tanisha ✨</span>
+    </div>
+
+    <script>
+        (function() {
+            // DOM elements
+            const clickPage = document.getElementById('clickPage');
+            const proposalWrapper = document.getElementById('proposalWrapper');
+            const openBtn = document.getElementById('cuteOpenBtn');
+            
+            const mainContentDiv = document.getElementById('mainContent');
+            const mainMessage = document.getElementById('mainMessage');
+            const initialButtons = document.getElementById('initialButtons');
+            const noOptionsArea = document.getElementById('noOptionsArea');
+            const finalYesMessage = document.getElementById('finalYesMessage');
+
+            const yesBtnMain = document.getElementById('yesBtnMain');
+            const noBtnMain = document.getElementById('noBtnMain');
+
+            // no button texts (persuasive & cute)
+            let noClickCount = 0;
+            const noTexts = [
+                "Are you sure? 🥺",
+                "Rethink, please 💗",
+                "Pretty please? 🙈",
+                "I'll be a little sad 😥",
+                "One more rethink 🌸",
+                "You're my favorite person 💖",
+                "Last chance to say Yes! 💕",
+                "Tanishaaaaa 💘",
+                "Be my princess?",
+                "I'll always cherish you 👑",
+                "Okay but actually YES?"
+            ];
+
+            // sparkle effect
+            function createSparkle(x, y) {
+                const spark = document.createElement('span');
+                spark.className = 'sparkle';
+                spark.textContent = '✨🌸';
+                spark.style.left = x + 'px';
+                spark.style.top = y + 'px';
+                document.body.appendChild(spark);
+                setTimeout(() => spark.remove(), 1600);
+            }
+
+            // reset to main message and buttons (if needed)
+            function resetToMain() {
+                noOptionsArea.innerHTML = '';
+                // ensure message is intact (but we keep it static, no need to rewrite)
+                initialButtons.classList.remove('hidden');
+                finalYesMessage.classList.add('hidden');
+                noClickCount = 0;
+            }
+
+            // final YES function
+            function handleYes(event) {
+                mainContentDiv.style.display = 'none';
+                noOptionsArea.innerHTML = '';
+                finalYesMessage.classList.remove('hidden');
+                initialButtons.classList.add('hidden');
+                // sparkle celebration
+                for (let i=0; i<18; i++) {
+                    setTimeout(() => {
+                        createSparkle(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.8 + 50);
+                    }, i * 60);
+                }
+            }
+
+            // no click handler (progressive)
+            function handleNo() {
+                initialButtons.classList.add('hidden');
+                const currentRound = noClickCount;
+                const total = noTexts.length;
+
+                noOptionsArea.innerHTML = '';
+
+                if (currentRound >= total - 1) {
+                    // final phase: show only yes-oriented buttons
+                    const yesBtn1 = document.createElement('button');
+                    yesBtn1.className = 'cute-small-btn';
+                    yesBtn1.textContent = 'YES! 💖';
+                    yesBtn1.addEventListener('click', (e) => {
+                        createSparkle(e.clientX, e.clientY);
+                        handleYes();
+                    });
+
+                    const yesBtn2 = document.createElement('button');
+                    yesBtn2.className = 'cute-small-btn';
+                    yesBtn2.textContent = 'I mean YES 💞';
+                    yesBtn2.addEventListener('click', (e) => {
+                        createSparkle(e.clientX, e.clientY);
+                        handleYes();
+                    });
+
+                    const cuteExtra = document.createElement('button');
+                    cuteExtra.className = 'cute-small-btn';
+                    cuteExtra.textContent = '💗 okay yes 💗';
+                    cuteExtra.addEventListener('click', (e) => {
+                        createSparkle(e.clientX, e.clientY);
+                        handleYes();
+                    });
+
+                    noOptionsArea.append(yesBtn1, yesBtn2, cuteExtra);
+                } 
+                else {
+                    // show two persuasive no-variants
+                    const textA = noTexts[currentRound];
+                    const textB = noTexts[Math.min(currentRound + 1, total - 1)];
+
+                    const btnA = document.createElement('button');
+                    btnA.className = 'cute-small-btn';
+                    btnA.textContent = textA;
+                    btnA.addEventListener('click', (e) => {
+                        createSparkle(e.clientX, e.clientY);
+                        noClickCount++;
+                        handleNo();
+                    });
+
+                    const btnB = document.createElement('button');
+                    btnB.className = 'cute-small-btn';
+                    btnB.textContent = textB;
+                    btnB.addEventListener('click', (e) => {
+                        createSparkle(e.clientX, e.clientY);
+                        noClickCount++;
+                        handleNo();
+                    });
+
+                    noOptionsArea.append(btnA, btnB);
+                }
+            }
+
+            // Event listeners
+            yesBtnMain.addEventListener('click', (e) => {
+                createSparkle(e.clientX, e.clientY);
+                handleYes();
+            });
+
+            noBtnMain.addEventListener('click', (e) => {
+                createSparkle(e.clientX, e.clientY);
+                initialButtons.classList.add('hidden');
+                noClickCount = 0;
+                handleNo();
+            });
+
+            openBtn.addEventListener('click', (e) => {
+                createSparkle(e.clientX, e.clientY);
+                clickPage.classList.add('hidden');
+                proposalWrapper.classList.add('show');
+                mainContentDiv.style.display = 'block';
+                resetToMain();
+                // extra sparkles after opening
+                setTimeout(() => {
+                    for (let i=0; i<8; i++) {
+                        createSparkle(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.6 + 100);
+                    }
+                }, 400);
+            });
+
+        })();
+    </script>
+</body>
+</html>
